@@ -1053,3 +1053,233 @@
     width: 100%;
   }
 }
+
+/* AI Complaint Assistant */
+
+.ai-improve-section {
+  margin: 10px 0;
+}
+
+.ai-improve-button {
+  padding: 9px 16px;
+  background: #e0f2fe;
+  color: #0369a1;
+  border: 1px solid #7dd3fc;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.ai-improve-button:hover:not(:disabled) {
+  background: #bae6fd;
+}
+
+.ai-improve-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.ai-error-message {
+  color: #dc2626;
+  font-size: 13px;
+  margin-top: 8px;
+}
+
+.ai-success-message {
+  color: #15803d;
+  font-size: 13px;
+  margin-top: 8px;
+}
+
+/* Civic Information Assistant navigation button */
+.citizen-assistant-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  min-height: 42px;
+  padding: 10px 16px;
+  border: 1px solid #0d9488;
+  border-radius: 9px;
+  background: #0d9488;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.citizen-assistant-button:hover {
+  background: #0f766e;
+  border-color: #0f766e;
+  transform: translateY(-1px);
+}
+
+.citizen-header-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  flex-wrap: nowrap;
+  width: auto;
+}
+
+.citizen-header-actions .theme-toggle {
+  width: auto;
+  flex-shrink: 0;
+}
+
+.citizen-header-actions button {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+@media (max-width: 600px) {
+  .citizen-assistant-button {
+    padding: 9px 11px;
+    font-size: 12px;
+  }
+
+  .citizen-header-actions {
+    gap: 7px;
+  }
+}
+/* ML Priority Prediction */
+.ml-prediction-section {
+  margin-top: 16px;
+}
+
+.ml-predict-button {
+  padding: 11px 18px;
+  border: none;
+  border-radius: 8px;
+  background: #2563eb;
+  color: white;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.ml-predict-button:hover {
+  background: #1d4ed8;
+}
+
+.ml-predict-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.ml-prediction-result {
+  margin-top: 14px;
+  padding: 18px;
+  border: 1px solid #bfdbfe;
+  border-radius: 10px;
+  background: #eff6ff;
+  color: #1e3a8a;
+}
+
+.ml-prediction-result h4 {
+  margin: 0 0 14px;
+  font-size: 16px;
+}
+
+.ml-priority-details p {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 10px 0;
+  font-size: 14px;
+}
+
+.ml-priority-badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.ml-priority-badge.priority-critical {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.ml-priority-badge.priority-high {
+  background: #ffedd5;
+  color: #c2410c;
+}
+
+.ml-priority-badge.priority-medium {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.ml-priority-badge.priority-low {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.ml-match-message {
+  margin-top: 14px;
+  padding: 10px;
+  border-radius: 7px;
+  background: #dbeafe;
+  color: #1e40af;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.ml-experimental-warning {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid #bfdbfe;
+  color: #475569;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.ml-error-message {
+  margin-top: 10px;
+  color: #dc2626;
+  font-size: 13px;
+}
+/* ML Prediction - Dark Mode */
+:root[data-theme="dark"] .ml-prediction-result {
+  background: #1e293b;
+  border-color: #475569;
+  color: #e2e8f0;
+}
+
+:root[data-theme="dark"] .ml-match-message {
+  background: #263b56;
+  color: #bfdbfe;
+}
+
+:root[data-theme="dark"] .ml-experimental-warning {
+  color: #cbd5e1;
+  border-color: #475569;
+}
+
+/* Priority badges in dark mode */
+:root[data-theme="dark"] .ml-priority-badge.priority-critical {
+  background: #451a1a;
+  color: #fca5a5;
+}
+
+:root[data-theme="dark"] .ml-priority-badge.priority-high {
+  background: #431f0b;
+  color: #fdba74;
+}
+
+:root[data-theme="dark"] .ml-priority-badge.priority-medium {
+  background: #422f0b;
+  color: #fcd34d;
+}
+
+:root[data-theme="dark"] .ml-priority-badge.priority-low {
+  background: #143d2a;
+  color: #86efac;
+}

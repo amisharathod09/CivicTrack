@@ -57,6 +57,12 @@ def main():
         subset=["priority", "title", "description"]
     )
 
+    # Remove blank titles and descriptions
+    dataframe = dataframe[
+        dataframe["title"].str.strip().ne("")
+        & dataframe["description"].str.strip().ne("")
+    ].copy()
+
     # Convert submission timestamp
     dataframe["created_at"] = pd.to_datetime(
         dataframe["created_at"],
@@ -65,6 +71,7 @@ def main():
 
     dataframe = dataframe.dropna(subset=["created_at"])
 
+    # Extract submission day and hour
     dataframe["submission_day"] = (
         dataframe["created_at"].dt.day_of_week
     )
@@ -76,11 +83,62 @@ def main():
     # Remove timestamp after extracting features
     dataframe = dataframe.drop(columns=["created_at"])
 
+    # Exclude verified test complaint
+    test_request_ids = [33]
+
+    test_count = dataframe["request_id"].isin(
+        test_request_ids
+    ).sum()
+
+    dataframe = dataframe[
+        ~dataframe["request_id"].isin(test_request_ids)
+    ].copy()
+
+    print("\nTest records removed:", test_count)
+
     # Remove duplicate complaint IDs
     dataframe = dataframe.drop_duplicates(
         subset=["request_id"]
     )
 
+    # Normalize text only for duplicate detection
+    dataframe["_title_check"] = (
+        dataframe["title"].str.strip().str.lower()
+    )
+
+    dataframe["_description_check"] = (
+        dataframe["description"].str.strip().str.lower()
+    )
+
+    # Count duplicate complaint content
+    duplicate_count = dataframe.duplicated(
+        subset=[
+            "_title_check",
+            "_description_check",
+            "category_name",
+            "priority",
+        ]
+    ).sum()
+
+    # Remove duplicate complaint content
+    dataframe = dataframe.drop_duplicates(
+        subset=[
+            "_title_check",
+            "_description_check",
+            "category_name",
+            "priority",
+        ],
+        keep="first",
+    ).copy()
+
+    # Remove temporary duplicate-check columns
+    dataframe = dataframe.drop(
+        columns=["_title_check", "_description_check"]
+    )
+
+    print("Duplicate complaint records removed:", duplicate_count)
+
+    # Save prepared dataset
     dataframe.to_csv(OUTPUT_PATH, index=False)
 
     print("\nDataset prepared successfully.")

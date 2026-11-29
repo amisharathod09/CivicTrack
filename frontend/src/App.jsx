@@ -11,6 +11,7 @@ import { ThemeProvider } from './context/ThemeContext'
 import api, { clearAccessToken } from './services/api'
 import CitizenDashboard from './pages/CitizenDashboard'
 import StaffDashboard from './pages/StaffDashboard'
+import CivicAssistant from './pages/CivicAssistant'
 import './App.css'
 
 // Protect routes according to user role
@@ -105,7 +106,14 @@ function App() {
               </ProtectedRoute>
             }
           />
-
+<Route
+  path="/civic-assistant"
+  element={
+    <ProtectedRoute allowedRoles={['citizen']}>
+      <CivicAssistant />
+    </ProtectedRoute>
+  }
+/>
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </BrowserRouter>

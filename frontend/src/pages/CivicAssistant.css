@@ -1,0 +1,232 @@
+
+/* Main page */
+.civic-assistant-page {
+  position: relative;
+  min-height: 100vh;
+  padding: 85px 20px 40px;
+  box-sizing: border-box;
+  background: var(--assistant-bg);
+  color: var(--assistant-text);
+  transition: background 0.25s ease, color 0.25s ease;
+}
+
+/* Theme colors */
+:root[data-theme="light"] .civic-assistant-page {
+  --assistant-bg: #f0f7ff;
+  --assistant-card: #ffffff;
+  --assistant-text: #243447;
+  --assistant-muted: #64748b;
+  --assistant-border: #dbeafe;
+  --assistant-input: #ffffff;
+  --assistant-user: #e0f2fe;
+  --assistant-bot: #e6f7f1;
+}
+
+:root[data-theme="dark"] .civic-assistant-page {
+  --assistant-bg: #111827;
+  --assistant-card: #1e293b;
+  --assistant-text: #f1f5f9;
+  --assistant-muted: #a5b4c8;
+  --assistant-border: #334155;
+  --assistant-input: #273449;
+  --assistant-user: #164e63;
+  --assistant-bot: #145344;
+}
+
+/* Theme toggle */
+.civic-assistant-theme {
+  position: absolute;
+  top: 20px;
+  right: 25px;
+  z-index: 10;
+}
+
+/* Header */
+.civic-assistant-header {
+  text-align: center;
+  margin: 0 auto 30px;
+}
+
+.civic-assistant-header h1 {
+  margin: 0 0 10px;
+  color: #16809b;
+  font-size: 32px;
+  font-weight: 700;
+}
+
+:root[data-theme="dark"] .civic-assistant-header h1 {
+  color: #67d5df;
+}
+
+.civic-assistant-header p {
+  margin: 0;
+  color: var(--assistant-muted);
+  font-size: 15px;
+}
+
+/* Chat window */
+.civic-chat-box {
+  width: 100%;
+  max-width: 900px;
+  height: 420px;
+  overflow-y: auto;
+  box-sizing: border-box;
+  margin: 0 auto 20px;
+  padding: 25px;
+  background: var(--assistant-card);
+  border: 1px solid var(--assistant-border);
+  border-radius: 18px;
+  box-shadow: 0 5px 20px rgba(30, 64, 100, 0.07);
+}
+
+/* Empty chat message */
+.civic-chat-box:empty::before {
+  content: "👋 Hello! I'm your CivicTrack Information Assistant. Ask me about CivicTrack services and complaint management.";
+  display: block;
+  max-width: 480px;
+  margin: 130px auto 0;
+  color: var(--assistant-muted);
+  text-align: center;
+  line-height: 1.8;
+  font-size: 16px;
+}
+
+/* Chat messages */
+.chat-message {
+  max-width: 75%;
+  width: fit-content;
+  padding: 14px 18px;
+  margin-bottom: 18px;
+  border-radius: 14px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.chat-message strong {
+  font-size: 14px;
+}
+
+.chat-message p {
+  margin: 6px 0 0;
+  white-space: pre-wrap;
+}
+
+.chat-message.user {
+  margin-left: auto;
+  background: var(--assistant-user);
+  color: var(--assistant-text);
+  border-bottom-right-radius: 4px;
+}
+
+.chat-message.assistant {
+  margin-right: auto;
+  background: var(--assistant-bot);
+  color: var(--assistant-text);
+  border-bottom-left-radius: 4px;
+}
+
+/* Question form */
+.civic-assistant-page form {
+  display: flex;
+  gap: 12px;
+  max-width: 900px;
+  margin: 0 auto 20px;
+}
+
+.civic-assistant-page form input {
+  flex: 1;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 15px 17px;
+  background: var(--assistant-input);
+  color: var(--assistant-text);
+  border: 1px solid var(--assistant-border);
+  border-radius: 11px;
+  outline: none;
+  font-size: 15px;
+}
+
+.civic-assistant-page form input::placeholder {
+  color: var(--assistant-muted);
+}
+
+.civic-assistant-page form input:focus {
+  border-color: #0d9488;
+  box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.12);
+}
+
+/* Buttons */
+.civic-assistant-page button {
+  padding: 13px 23px;
+  border: none;
+  border-radius: 10px;
+  background: #0d9488;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.civic-assistant-page button:hover:not(:disabled) {
+  background: #0f766e;
+}
+
+.civic-assistant-page button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Back to dashboard */
+.civic-assistant-page > button {
+  display: block;
+  margin: 0 auto;
+  background: #64748b;
+}
+
+.civic-assistant-page > button:hover:not(:disabled) {
+  background: #475569;
+}
+
+/* Error */
+.chat-error {
+  color: #d97706;
+  text-align: center;
+}
+
+/* Responsive design */
+@media (max-width: 600px) {
+  .civic-assistant-page {
+    padding: 100px 14px 30px;
+  }
+
+  .civic-assistant-theme {
+    top: 15px;
+    right: 14px;
+  }
+
+  .civic-assistant-header h1 {
+    font-size: 24px;
+  }
+
+  .civic-chat-box {
+    height: 400px;
+    padding: 15px;
+  }
+
+  .chat-message {
+    max-width: 90%;
+  }
+
+  .civic-assistant-page form {
+    flex-wrap: wrap;
+  }
+
+  .civic-assistant-page form input {
+    flex-basis: 100%;
+  }
+
+  .civic-assistant-page form button {
+    width: 100%;
+  }
+}

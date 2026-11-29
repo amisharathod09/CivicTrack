@@ -13,7 +13,8 @@ from app.schemas.complaint_schema import (
 from datetime import datetime
 
 from app.models.assignment import Assignment
-
+from app.models import PriorityHistory
+from app.schemas.complaint_schema import AdminPriorityUpdate
 def create_complaint(
     complaint_data: ComplaintCreate,
     current_user: User,
@@ -214,6 +215,56 @@ def update_staff_complaint_status(
         db.refresh(complaint)
 
         return complaint, None
+
+    except Exception:
+        db.rollback()
+        raise
+
+
+# Update complaint priority by admin
+def update_complaint_priority(
+    request_id: int,
+    priority_data: AdminPriorityUpdate,
+    current_user: User,
+    db: Session
+):
+    # 1. Find the complaint and lock its row
+    complaint = db.scalar(
+        select(ServiceRequest)
+        .where(ServiceRequest.request_id == request_id)
+        .with_for_update()
+    )
+
+    if complaint is None:
+        return None, None, "Complaint not found."
+
+    try:
+        # 2. Check whether the priority actually changed
+        old_priority = complaint.priority
+        new_priority = priority_data.priority
+
+        if old_priority == new_priority:
+            return None, None, "The complaint already has this priority."
+
+        # 3. Update complaint priority
+        complaint.priority = new_priority
+
+        # 4. Record priority history
+        history_record = PriorityHistory(
+            request_id=complaint.request_id,
+            old_priority=old_priority,
+            new_priority=new_priority,
+            changed_by=current_user.user_id,
+            change_note=priority_data.change_note
+        )
+
+        db.add(history_record)
+
+        # 5. Save both changes together
+        db.commit()
+        db.refresh(complaint)
+
+        return complaint, old_priority, None
 
     except Exception:
         db.rollback()

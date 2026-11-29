@@ -8,3 +8,4 @@ from app.models.assignment import Assignment
 from app.models.status_history import StatusHistory
 from app.models.feedback import Feedback
 from app.models.attachment import Attachment
+from app.models.priority_history import PriorityHistory

@@ -10,7 +10,9 @@ from app.routes.feedback_routes import router as feedback_router
 from app.routes.attachment_routes import router as attachment_router
 from app.routes.auth_routes import router as auth_router
 from app.routes.analytics_routes import router as analytics_router
-
+from app.routes.ai_routes import router as ai_router
+from app.routes.rag_routes import router as rag_router
+from app.routes.ml_routes import router as ml_router
 # Create FastAPI application
 app = FastAPI(
     title="CivicTrack API",
@@ -37,7 +39,9 @@ app.include_router(feedback_router)
 app.include_router(attachment_router)
 app.include_router(auth_router)
 app.include_router(analytics_router)
-
+app.include_router(ai_router)
+app.include_router(rag_router)
+app.include_router(ml_router)
 # Home endpoint
 @app.get("/")
 def home():

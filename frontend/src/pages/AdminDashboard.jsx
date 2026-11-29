@@ -52,7 +52,8 @@ import {
   getDepartments,
   getAllStaff,
   updateStaffStatus,
-  getAllAttachments
+  getAllAttachments,
+  updateComplaintPriority
 } from '../services/adminService'
 import { getCategories } from '../services/categoryService'
 
@@ -115,6 +116,12 @@ const [selectedStaff, setSelectedStaff] = useState('')
 const [assignmentNotes, setAssignmentNotes] = useState('')
 const [assignmentLoading, setAssignmentLoading] = useState(false)
 const [assignmentMessage, setAssignmentMessage] = useState('')
+// Admin Priority Management
+const [selectedPriority, setSelectedPriority] = useState('')
+const [priorityChangeNote, setPriorityChangeNote] = useState('')
+const [priorityUpdating, setPriorityUpdating] = useState(false)
+const [priorityMessage, setPriorityMessage] = useState('')
+const [priorityError, setPriorityError] = useState('')
 // Admin Attachment Management
 const [allAttachments, setAllAttachments] = useState([])
 const [attachmentsLoading, setAttachmentsLoading] = useState(false)
@@ -491,9 +498,15 @@ const handleViewComplaint = async (requestId) => {
     setDetailsError('')
     setComplaintDetails(null)
 
+    setPriorityChangeNote('')
+    setPriorityMessage('')
+    setPriorityError('')
+
     const data = await getComplaintDetails(requestId)
 
     setComplaintDetails(data)
+    setSelectedPriority(data.complaint.priority)
+
   } catch (err) {
     setDetailsError(
       err.response?.data?.detail ||
@@ -502,7 +515,42 @@ const handleViewComplaint = async (requestId) => {
   } finally {
     setDetailsLoading(false)
   }
-}// Download complaint attachment (Admin only)
+}
+// Update complaint priority (Admin only)
+const handleUpdatePriority = async () => {
+  if (!complaintDetails) return
+
+  try {
+    setPriorityUpdating(true)
+    setPriorityMessage('')
+    setPriorityError('')
+
+    const requestId = complaintDetails.complaint.request_id
+
+    const result = await updateComplaintPriority(requestId, {
+      priority: selectedPriority,
+      change_note: priorityChangeNote.trim()
+    })
+
+    setPriorityMessage(result.message)
+    setPriorityChangeNote('')
+
+    // Refresh complaint details and priority history
+    const updatedData = await getComplaintDetails(requestId)
+
+    setComplaintDetails(updatedData)
+    setSelectedPriority(updatedData.complaint.priority)
+
+  } catch (err) {
+    setPriorityError(
+      err.response?.data?.detail ||
+      'Unable to update complaint priority. Please try again.'
+    )
+  } finally {
+    setPriorityUpdating(false)
+  }
+}
+// Download complaint attachment (Admin only)
 const handleDownloadAttachment = async (attachmentId, fileName) => {
   try {
     const response = await api.get(
@@ -1203,6 +1251,107 @@ const filteredStaffMembers = managedStaff.filter((staff) => {
                 </div>
               )}
             </div>
+
+{/* Admin Priority Management */}
+<div className="admin-details-history admin-priority-management">
+  <h4>Manage Complaint Priority</h4>
+
+  <div className="admin-priority-form">
+    <label htmlFor="admin-priority-select">
+      New Priority
+    </label>
+
+    <select
+      id="admin-priority-select"
+      value={selectedPriority}
+      onChange={(e) => setSelectedPriority(e.target.value)}
+      disabled={priorityUpdating}
+    >
+      <option value="Low">Low</option>
+      <option value="Medium">Medium</option>
+      <option value="High">High</option>
+      <option value="Critical">Critical</option>
+    </select>
+
+    <label htmlFor="admin-priority-reason">
+      Reason for Priority Change
+    </label>
+
+    <textarea
+      id="admin-priority-reason"
+      value={priorityChangeNote}
+      onChange={(e) => setPriorityChangeNote(e.target.value)}
+      placeholder="Explain why this priority needs to change (minimum 10 characters)..."
+      rows={3}
+      maxLength={500}
+      disabled={priorityUpdating}
+    />
+
+    <button
+      type="button"
+      onClick={handleUpdatePriority}
+      disabled={
+        priorityUpdating ||
+        !priorityChangeNote.trim() ||
+        priorityChangeNote.trim().length < 10 ||
+        selectedPriority === complaintDetails.complaint.priority
+      }
+    >
+      {priorityUpdating ? 'Updating...' : 'Update Priority'}
+    </button>
+
+    {priorityMessage && (
+      <p className="admin-success-message">
+        {priorityMessage}
+      </p>
+    )}
+
+    {priorityError && (
+      <p className="admin-error-message">
+        {priorityError}
+      </p>
+    )}
+  </div>
+</div>
+
+<div className="admin-details-history">
+  <h4>Priority Change History</h4>
+
+  {!complaintDetails.priority_history ||
+  complaintDetails.priority_history.length === 0 ? (
+    <p>No priority changes recorded.</p>
+  ) : (
+    <div className="admin-history-list">
+      {complaintDetails.priority_history.map(history => (
+        <div
+          className="admin-history-item"
+          key={history.history_id}
+        >
+          <div className="admin-history-dot"></div>
+
+          <div>
+            <strong>
+              {history.old_priority} → {history.new_priority}
+            </strong>
+
+            <p>
+              {history.change_note || 'No change reason provided.'}
+            </p>
+
+            <span>
+              Changed by User #{history.changed_by}
+            </span>
+
+            <span>
+              {new Date(history.changed_at).toLocaleString()}
+            </span>
+          </div>
+        </div>
+      ))}
+    </div>
+  )}
+</div>
+
             <div className="admin-details-history">
   <h4>Assignment History</h4>
 

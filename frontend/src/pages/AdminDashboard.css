@@ -1000,6 +1000,111 @@
   font-size: 12px;
 }
 
+/* Admin Priority Management */
+.admin-priority-management {
+  padding: 18px;
+  background: var(--section-bg, #f8fafc);
+  border: 1px solid var(--border-color, #e2e8f0);
+  border-radius: 10px;
+}
+
+.admin-priority-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.admin-priority-form label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-primary, #334155);
+}
+
+.admin-priority-form select,
+.admin-priority-form textarea {
+  width: 100%;
+  padding: 11px 12px;
+  border: 1px solid var(--border-color, #cbd5e1);
+  border-radius: 8px;
+  background: var(--card-bg, #ffffff);
+  color: var(--text-primary, #1e293b);
+  font-size: 13px;
+  font-family: inherit;
+  outline: none;
+}
+
+.admin-priority-form select:focus,
+.admin-priority-form textarea:focus {
+  border-color: #438ed0;
+  box-shadow: 0 0 0 3px rgba(67, 142, 208, 0.12);
+}
+
+.admin-priority-form textarea {
+  resize: vertical;
+  min-height: 85px;
+}
+
+.admin-priority-form button {
+  align-self: flex-start;
+  padding: 11px 20px;
+  border: none;
+  border-radius: 8px;
+  background: #438ed0;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.admin-priority-form button:hover:not(:disabled) {
+  background: #2875b8;
+}
+
+.admin-priority-form button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.admin-success-message {
+  margin: 5px 0 0;
+  color: #16845b;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.admin-error-message {
+  margin: 5px 0 0;
+  color: #dc6262;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* Priority form - Dark mode */
+:root[data-theme="dark"] .admin-priority-management {
+  background: #273449;
+  border-color: #475569;
+}
+
+:root[data-theme="dark"] .admin-priority-form label {
+  color: #e2e8f0;
+}
+
+:root[data-theme="dark"] .admin-priority-form select,
+:root[data-theme="dark"] .admin-priority-form textarea {
+  background: #1e293b;
+  border-color: #475569;
+  color: #e2e8f0;
+}
+
+:root[data-theme="dark"] .admin-success-message {
+  color: #4ade80;
+}
+
+:root[data-theme="dark"] .admin-error-message {
+  color: #f87171;
+}
+
 @media (max-width: 600px) {
   .admin-details-modal {
     padding: 17px;

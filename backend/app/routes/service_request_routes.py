@@ -9,17 +9,20 @@ from app.models import (
     Category,
     ServiceRequest,
     StatusHistory,
+    PriorityHistory,
     User
 )
 from app.schemas.complaint_schema import (
     ComplaintCreate,
     ComplaintResponse,
-    StaffStatusUpdate
+    StaffStatusUpdate,
+    AdminPriorityUpdate
 )
 from app.services.complaint_service import (
     create_complaint,
     cancel_complaint,
-    update_staff_complaint_status
+    update_staff_complaint_status,
+    update_complaint_priority
 )
 from app.utils.auth_dependencies import (
     get_current_user,
@@ -227,7 +230,15 @@ def get_complaint_details(
             StatusHistory.history_id.asc()
         )
     ).all()
-
+    # Fetch complaint priority history
+    priority_history_records = db.scalars(
+        select(PriorityHistory)
+        .where(PriorityHistory.request_id == request_id)
+        .order_by(
+            PriorityHistory.changed_at.asc(),
+            PriorityHistory.history_id.asc()
+        )
+    ).all()
     return {
         "citizen": {
             "citizen_id": citizen.user_id,
@@ -260,7 +271,18 @@ def get_complaint_details(
                 "changed_at": history.changed_at
             }
             for history in history_records
-        ]
+        ],
+        "priority_history": [
+    {
+        "history_id": history.history_id,
+        "old_priority": history.old_priority,
+        "new_priority": history.new_priority,
+        "changed_by": history.changed_by,
+        "change_note": history.change_note,
+        "changed_at": history.changed_at
+    }
+    for history in priority_history_records
+]
     }
 
 
@@ -338,3 +360,37 @@ def update_complaint_status(
         "new_status": updated_complaint.status,
         "resolved_at": updated_complaint.resolved_at
     }
+
+
+@router.patch("/{request_id}/priority")
+def update_complaint_priority_route(
+    request_id: int,
+    priority_data: AdminPriorityUpdate,
+    db: Session = Depends(get_db),
+    current_user: User = Depends(require_roles("admin"))
+):
+    updated_complaint, old_priority, error_message = update_complaint_priority(
+        request_id,
+        priority_data,
+        current_user,
+        db
+    )
+
+    if error_message:
+        if error_message == "Complaint not found.":
+            raise HTTPException(
+                status_code=status.HTTP_404_NOT_FOUND,
+                detail=error_message
+            )
+
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail=error_message
+        )
+
+    return {
+        "message": "Complaint priority updated successfully.",
+        "request_id": updated_complaint.request_id,
+        "old_priority": old_priority,
+        "new_priority": updated_complaint.priority
+}

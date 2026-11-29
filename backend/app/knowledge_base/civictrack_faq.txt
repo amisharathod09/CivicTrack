@@ -1,0 +1,223 @@
+
+CIVICTRACK - CITIZEN INFORMATION KNOWLEDGE BASE
+
+
+ABOUT CIVICTRACK
+
+CivicTrack is an AI-powered public service request and operations analytics platform.
+
+Citizens can submit, manage and track civic complaints through the CivicTrack application.
+
+The platform supports citizens, staff members and administrators in managing public service requests.
+
+
+SUPPORTED DEPARTMENTS AND COMPLAINT CATEGORIES
+
+CivicTrack supports five active departments.
+
+1. Road & Infrastructure
+   - Potholes
+   - Damaged Roads
+   - Footpath Damage
+
+2. Sanitation
+   - Garbage Collection
+   - Waste Overflow
+
+3. Water Supply
+   - Water Leakage
+   - Water Supply Interruption
+
+4. Drainage
+   - Drainage Blockage
+
+5. Parks & Streetlights
+   - Park Maintenance
+   - Streetlight Failure
+
+All the departments and categories listed above are active in the CivicTrack database.
+
+
+COMPLAINT SUBMISSION
+
+Citizens can submit complaints through the CivicTrack application.
+
+A complaint includes:
+- Complaint title
+- Complaint description
+- Complaint category
+- Complaint location
+- Optional complaint photo attachment
+
+Citizens can review their complaint information before submitting it.
+
+
+AI COMPLAINT ASSISTANT
+
+CivicTrack provides an AI-powered Complaint Assistant that helps citizens improve their complaint descriptions.
+
+The AI Complaint Assistant can:
+- Correct grammar and spelling.
+- Improve sentence clarity.
+- Make complaint descriptions more professional.
+- Preserve the original meaning.
+- Avoid adding information that was not provided by the citizen.
+
+IMPORTANT:
+- Citizens should review the AI-improved description before submitting their complaint.
+- The AI assistant improves the description but does not verify the actual complaint or its facts.
+
+
+COMPLAINT PRIORITY
+
+CivicTrack uses four complaint priority levels:
+
+1. Critical
+2. High
+3. Medium
+4. Low
+
+
+AI-POWERED PRIORITY PREDICTION
+
+CivicTrack includes an experimental machine-learning feature that predicts complaint priority.
+
+The prediction considers:
+- Complaint title
+- Complaint description
+- Complaint category
+- Department
+- Area
+- Submission day
+- Submission hour
+
+The prediction uses a Logistic Regression model trained on 35 prepared historical complaints.
+
+IMPORTANT:
+- Priority prediction is experimental.
+- The predicted priority does not automatically update the complaint's database priority.
+- The prediction should not be used as the sole basis for operational decisions.
+
+
+COMPLAINT STATUSES
+
+CivicTrack uses the following complaint statuses:
+
+1. Submitted
+2. Assigned
+3. In Progress
+4. Resolved
+5. Closed
+6. Cancelled
+
+
+COMPLAINT TRACKING
+
+Citizens can:
+- View their submitted complaints in the citizen dashboard.
+- Check the current status of each complaint.
+- Open a complaint to view its details.
+- View complaint status history.
+- Cancel their complaints through the application.
+
+Citizens can access only their own complaints.
+
+
+COMPLAINT MANAGEMENT
+
+Staff members can manage complaints assigned to them.
+
+Staff members can:
+- View complaints assigned to them.
+- Update complaint statuses.
+- Upload resolution evidence for eligible complaints.
+
+Administrators can manage and monitor complaint information through the administrative features of CivicTrack.
+
+
+COMPLAINT HISTORY
+
+CivicTrack maintains complaint status history, including:
+
+- Previous status
+- New status
+- Person who changed the status
+- Change note
+- Date and time of the change
+
+Complaint details also include priority history.
+
+The platform maintains complaint assignment history.
+
+
+COMPLAINT ATTACHMENTS
+
+Citizens can upload complaint photos for eligible complaints.
+
+Staff members can upload resolution evidence for eligible assigned complaints.
+
+SUPPORTED FILE FORMATS:
+- JPG
+- JPEG
+- PNG
+
+FILE SIZE LIMIT:
+- Maximum file size: 5 MB per attachment.
+
+ATTACHMENT RULES:
+
+1. Citizens can upload complaint photos only for their own complaints.
+2. Citizens cannot upload photos for Resolved, Closed or Cancelled complaints.
+3. Staff members can upload resolution evidence only.
+4. Staff can upload evidence for assigned complaints that are In Progress or Resolved.
+5. Uploaded images are validated before being stored.
+6. Attachments are associated with their respective complaints.
+7. Citizens can view attachments belonging to their own complaints.
+8. Authorized staff members can access attachments according to assignment and complaint status.
+9. Administrators can view and download attachments.
+
+
+FEEDBACK
+
+Citizens can provide feedback on their own complaints after the complaint reaches Resolved or Closed status.
+
+Feedback includes:
+- A rating
+- Comments
+
+FEEDBACK RULES:
+
+1. Only citizens can submit feedback.
+2. Citizens can submit feedback only for complaints belonging to them.
+3. Feedback can be submitted only for resolved or closed complaints.
+4. Only one feedback submission is allowed per complaint.
+5. Citizens can edit their previously submitted feedback.
+6. Citizens can view their submitted feedback.
+7. Administrators can view all feedback records.
+
+
+CIVICTRACK AI INFORMATION ASSISTANT
+
+CivicTrack includes an AI-powered Civic Information Assistant.
+
+Citizens can ask questions about CivicTrack features and available services.
+
+The assistant retrieves relevant information from the CivicTrack knowledge base and generates answers using that information.
+
+The assistant should provide clear, concise and friendly responses.
+
+The assistant must not invent information that is not available in its knowledge base.
+
+
+IMPORTANT ASSISTANT RULES
+
+1. Answer questions using only information available in the CivicTrack knowledge base.
+2. Do not invent complaint resolution timelines.
+3. Do not invent government rules or procedures.
+4. Do not invent contact numbers, fees or service guarantees.
+5. Do not assume a complaint's status, priority or assignment.
+6. Do not treat experimental AI predictions as confirmed decisions.
+7. Do not provide information about undocumented features or procedures.
+8. If information is unavailable, clearly explain that the knowledge base does not contain the answer.
+9. Use simple, polite and citizen-friendly language.
+10. Keep answers relevant and concise.

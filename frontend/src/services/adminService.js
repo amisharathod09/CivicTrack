@@ -63,3 +63,13 @@ export const getAllAttachments = async () => {
   const response = await api.get('/attachments')
   return response.data
 }
+
+// Update complaint priority (Admin only)
+export const updateComplaintPriority = async (requestId, priorityData) => {
+  const response = await api.patch(
+    `/service-requests/${requestId}/priority`,
+    priorityData
+  )
+
+  return response.data
+}

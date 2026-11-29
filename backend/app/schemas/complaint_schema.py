@@ -42,3 +42,14 @@ class StaffStatusUpdate(BaseModel):
         min_length=10,
         max_length=500
     )
+
+class AdminPriorityUpdate(BaseModel):
+
+    priority: str = Field(
+        pattern="^(Low|Medium|High|Critical)$"
+    )
+
+    change_note: str = Field(
+        min_length=10,
+        max_length=500
+    )

@@ -45,6 +45,14 @@ const [selectedFile, setSelectedFile] = useState(null)
 const [uploadingAttachment, setUploadingAttachment] = useState(false)
 const [attachmentError, setAttachmentError] = useState('')
 const [attachmentSuccess, setAttachmentSuccess] = useState('')
+const [improvingDescription, setImprovingDescription] = useState(false)
+const [aiError, setAiError] = useState('')
+const [aiSuccess, setAiSuccess] = useState('')
+// ML priority prediction
+const [priorityPrediction, setPriorityPrediction] = useState(null)
+const [predictingPriority, setPredictingPriority] = useState(false)
+const [predictionError, setPredictionError] = useState('')
+
   const [formData, setFormData] = useState({
     category_id: '',
     location_id: '',
@@ -121,7 +129,93 @@ const [attachmentSuccess, setAttachmentSuccess] = useState('')
     setFormError('')
     setSuccessMessage('')
   }
+// Improve complaint description using AI
+const handleImproveDescription = async () => {
+  setAiError('')
+  setAiSuccess('')
 
+  if (!formData.description.trim()) {
+    setAiError('Please enter a complaint description first.')
+    return
+  }
+
+  if (formData.description.trim().length < 10) {
+    setAiError('Please enter at least 10 characters.')
+    return
+  }
+
+  setImprovingDescription(true)
+
+  try {
+    const response = await api.post('/ai/improve-complaint', {
+      description: formData.description.trim()
+    })
+
+    setFormData(current => ({
+      ...current,
+      description: response.data.improved_description
+    }))
+
+    setAiSuccess('Description improved successfully! Please review it.')
+  } catch (err) {
+    if (err.response?.status === 401) {
+      clearAccessToken()
+      navigate('/login', { replace: true })
+      return
+    }
+
+    setAiError(
+      err.response?.data?.detail ||
+      'Unable to improve the description. Please try again.'
+    )
+  } finally {
+    setImprovingDescription(false)
+  }
+}
+// Predict complaint priority using ML
+const handlePredictPriority = async () => {
+  setPredictionError('')
+  setPriorityPrediction(null)
+
+  if (
+    !formData.category_id ||
+    !formData.location_id ||
+    !formData.title.trim() ||
+    !formData.description.trim()
+  ) {
+    setPredictionError(
+      'Please fill in category, location, title and description first.'
+    )
+    return
+  }
+
+  setPredictingPriority(true)
+
+  try {
+    const response = await api.post('/ml/predict-priority', {
+      title: formData.title.trim(),
+      description: formData.description.trim(),
+      category_id: Number(formData.category_id),
+      location_id: Number(formData.location_id)
+    })
+
+    setPriorityPrediction(response.data)
+
+  } catch (err) {
+    if (err.response?.status === 401) {
+      clearAccessToken()
+      navigate('/login', { replace: true })
+      return
+    }
+
+    setPredictionError(
+      err.response?.data?.detail ||
+      'Unable to predict priority. Please try again.'
+    )
+  } finally {
+    setPredictingPriority(false)
+  }
+}
   // Submit a new complaint
   const handleComplaintSubmit = async (event) => {
     event.preventDefault()
@@ -413,18 +507,26 @@ const handleUpdateFeedback = async (feedbackId) => {
           <span>CivicTrack</span>
         </div>
 
-        <div className="citizen-header-actions">
-          <ThemeToggle />
+       <div className="citizen-header-actions">
+  <ThemeToggle />
 
-          <button
-            type="button"
-            className="citizen-logout"
-            onClick={handleLogout}
-          >
-            <LogOut size={17} />
-            Logout
-          </button>
-        </div>
+  <button
+    type="button"
+    className="citizen-assistant-button"
+    onClick={() => navigate('/civic-assistant')}
+  >
+    ✨ Civic Assistant
+  </button>
+
+  <button
+    type="button"
+    className="citizen-logout"
+    onClick={handleLogout}
+  >
+    <LogOut size={17} />
+    Logout
+  </button>
+</div>
       </header>
 
       <main className="citizen-main">
@@ -636,7 +738,18 @@ const handleUpdateFeedback = async (feedbackId) => {
                     <label htmlFor="description">
                       Description
                     </label>
-
+<div className="ai-improve-section">
+  <button
+    type="button"
+    className="ai-improve-button"
+    onClick={handleImproveDescription}
+    disabled={improvingDescription || !formData.description.trim()}
+  >
+    {improvingDescription
+      ? 'Improving...'
+      : '✨ Improve with AI'}
+  </button>
+</div>
                     <textarea
                       id="description"
                       name="description"
@@ -646,6 +759,68 @@ const handleUpdateFeedback = async (feedbackId) => {
                       rows={4}
                       required
                     />
+                    {aiError && (
+  <p className="ai-error-message">
+    {aiError}
+  </p>
+)}
+
+{aiSuccess && (
+  <p className="ai-success-message">
+    {aiSuccess}
+  </p>
+)}
+<div className="ml-prediction-section">
+  <button
+    type="button"
+    className="ml-predict-button"
+    onClick={handlePredictPriority}
+    disabled={predictingPriority}
+  >
+    {predictingPriority
+      ? 'Predicting Priority...'
+      : 'Predict Complaint Priority'}
+  </button>
+
+  {predictionError && (
+    <p className="ml-error-message">
+      {predictionError}
+    </p>
+  )}
+
+ {priorityPrediction && (
+  <div className="ml-prediction-result">
+    <h4> ML Priority Prediction</h4>
+
+    <div className="ml-priority-details">
+      <p>
+        Existing Priority:
+        <strong>{priorityPrediction.original_priority}</strong>
+      </p>
+
+      <p>
+        Predicted Priority:
+        <span
+          className={`ml-priority-badge priority-${priorityPrediction.predicted_priority.toLowerCase()}`}
+        >
+          {priorityPrediction.predicted_priority}
+        </span>
+      </p>
+    </div>
+
+    <div className="ml-match-message">
+      {priorityPrediction.original_priority === priorityPrediction.predicted_priority
+        ? '✓ ML prediction matches the existing priority.'
+        : '⚠ ML prediction differs from the existing priority. Please review.'}
+    </div>
+
+    <div className="ml-experimental-warning">
+      Experimental ML prediction based on limited historical data.
+      This prediction is advisory only and does not change the complaint priority.
+    </div>
+  </div>
+)}
+</div>
                   </div>
 
                 </div>
