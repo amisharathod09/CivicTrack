@@ -326,7 +326,7 @@ python -m streamlit run dashboard/app.py
 | ML priority prediction | Integrated |
 | SLA breach prediction | Experimental |
 | GenAI / RAG assistant | Implemented |
-| Final documentation | In progress |
+| Final documentation | Completed |
 | Deployment | Planned |
 
 ## Future Improvements
