@@ -703,7 +703,7 @@ const filteredStaffMembers = managedStaff.filter((staff) => {
 
             return (
               <tr key={complaint.request_id}>
-                <td>#{complaint.request_id}</td>
+                <td>#{complaint.display_number}</td>
                 <td>{complaint.title}</td>
                 <td>{category?.category_name || 'Unknown'}</td>
                 <td>{complaint.priority}</td>

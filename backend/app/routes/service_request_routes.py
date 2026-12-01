@@ -91,10 +91,23 @@ def get_service_requests(
     )
 
     service_requests = db.scalars(query).all()
+    
+# Generate sequential display numbers using all complaints
+    all_complaints = db.scalars(
+         select(ServiceRequest).order_by(
+             ServiceRequest.created_at.asc(),
+             ServiceRequest.request_id.asc()
+    )
+).all()
 
+    complaint_numbers = {
+        complaint.request_id: index + 1
+        for index, complaint in enumerate(all_complaints)
+}
     return [
         {
             "request_id": request.request_id,
+            "display_number": complaint_numbers[request.request_id],
             "citizen_id": request.citizen_id,
             "category_id": request.category_id,
             "location_id": request.location_id,
