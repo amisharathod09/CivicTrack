@@ -3,9 +3,8 @@ import axios from 'axios'
 
 // CivicTrack backend connection
 const api = axios.create({
-  baseURL: 'http://localhost:8000'
+  baseURL: import.meta.env.VITE_API_BASE_URL || 'http://localhost:8000'
 })
-
 // Save JWT access token after login
 export const saveAccessToken = (token) => {
   localStorage.setItem('civictrack_access_token', token)
