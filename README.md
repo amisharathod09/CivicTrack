@@ -4,6 +4,12 @@ CivicTrack is a full-stack public service request management platform designed t
 
 The platform combines web application development, data analytics, ETL, machine learning, and Generative AI to improve public service operations and support data-driven decision-making.
 
+**Live Application:** https://amisha-civictrack.vercel.app
+
+**Backend API:** https://civictrack-api-vvgg.onrender.com
+
+**API Documentation:** https://civictrack-api-vvgg.onrender.com/docs
+
 ## Project Objectives
 
 - Provide citizens with an easy way to register and track public service complaints.
@@ -35,7 +41,8 @@ The platform combines web application development, data analytics, ETL, machine 
 - Google GenAI SDK
 
 ### Database
-- MySQL
+- MySQL (local development)
+- TiDB Cloud (production database, MySQL-compatible)
 
 ### Data Analytics and Visualization
 - Python
@@ -56,6 +63,11 @@ The platform combines web application development, data analytics, ETL, machine 
 - Retrieval-Augmented Generation (RAG)
 - TF-IDF-based knowledge retrieval
 - CivicTrack FAQ knowledge base
+
+### Cloud Deployment
+- Vercel – Frontend hosting
+- Render – Backend hosting
+- TiDB Cloud – Production database hosting
 
 ## Main Features
 
@@ -84,6 +96,7 @@ The platform combines web application development, data analytics, ETL, machine 
 - Assign complaints to staff.
 - View department-level performance.
 - Monitor complaint status and operational metrics.
+- Manage and monitor submitted complaints.
 
 ### 4. Complaint Attachment Management
 - Upload complaint photographs.
@@ -92,9 +105,11 @@ The platform combines web application development, data analytics, ETL, machine 
 - Maximum attachment size: 5 MB.
 - Download uploaded attachments.
 
+**Production limitation:** Attachment upload and download workflows are implemented, but persistent cloud storage for uploaded files is still pending. The current deployment does not guarantee that uploaded files will survive server restarts or redeployments.
+
 ## Data Analytics
 
-The analytics component extracts complaint information from the CivicTrack MySQL database and prepares it for analysis.
+The analytics component extracts complaint information from the CivicTrack database and prepares it for analysis.
 
 ### Analytics Activities
 - Data extraction.
@@ -121,6 +136,8 @@ The analytics component extracts complaint information from the CivicTrack MySQL
 
 A Streamlit dashboard presents important operational metrics and visualizations to support analysis and decision-making.
 
+The dashboard is currently available as a local project component and can be started using the instructions provided below. It is not included in the current Vercel and Render web application deployment.
+
 ## ETL Pipeline
 
 The ETL pipeline is organized into three stages:
@@ -143,9 +160,10 @@ CivicTrack includes a machine learning component for complaint priority predicti
 - Integrate priority prediction into the backend application.
 
 ### SLA Breach Prediction
+
 An experimental model was also developed to explore whether historical complaint information can help identify potential SLA breaches.
 
-**Important:** The historical SLA dataset contains very few breach examples. Its evaluation results should not be interpreted as evidence of production-level predictive reliability.
+**Important:** The historical SLA dataset contains very few breach examples. Its evaluation results should not be interpreted as evidence of production-level predictive reliability. Additional historical data and further validation are required before relying on this model in real-world operations.
 
 ## Generative AI – CivicTrack Assistant
 
@@ -213,7 +231,7 @@ CivicTrack/
 
 - Python
 - Node.js and npm
-- MySQL Server
+- MySQL Server (for local development)
 - MySQL Workbench (recommended)
 - Git
 
@@ -224,14 +242,16 @@ git clone https://github.com/amisharathod09/CivicTrack.git
 cd CivicTrack
 ```
 
-### 2. Configure the MySQL Database
+### 2. Configure the Database
 
-Create the required MySQL databases:
+For local development, create the required MySQL databases:
 
 - `civictrack_db`
 - `civictrack_analytics`
 
 Configure the database connection details in the backend environment file.
+
+For production, CivicTrack uses TiDB Cloud, which provides MySQL-compatible database connectivity.
 
 ### 3. Backend Setup
 
@@ -292,11 +312,15 @@ Frontend application:
 
 http://localhost:5173
 
+The frontend uses the `VITE_API_BASE_URL` environment variable to connect to the backend.
+
+For local development, the application uses the local backend URL when no production API URL is configured.
+
 ### 5. Analytics Environment
 
 The analytics component uses a separate Python environment.
 
-Activate the environment:
+Activate the environment from the project root:
 
 ```powershell
 .\analytics_venv\Scripts\Activate.ps1
@@ -310,32 +334,111 @@ Run the analytics dashboard from the project root:
 python -m streamlit run dashboard/app.py
 ```
 
+## Production Deployment
+
+CivicTrack's main web application is deployed using Vercel, Render, and TiDB Cloud.
+
+### Frontend Deployment – Vercel
+
+- Platform: Vercel
+- Project: `amisha-civictrack`
+- Framework: Vite
+- Root Directory: `frontend`
+- Build Command: `npm run build`
+- Output Directory: `dist`
+
+Production environment variable:
+
+```env
+VITE_API_BASE_URL=https://civictrack-api-vvgg.onrender.com
+```
+
+Live frontend:
+
+https://amisha-civictrack.vercel.app
+
+### Backend Deployment – Render
+
+- Platform: Render
+- Service: `civictrack-api`
+- Root Directory: `backend`
+- Build Command: `pip install -r requirements.txt scikit-learn pandas`
+- Start Command:
+
+```bash
+uvicorn app.main:app --host 0.0.0.0 --port $PORT
+```
+
+The backend uses environment variables for database connectivity, authentication, TLS configuration, and optional Gemini API access.
+
+Live backend:
+
+https://civictrack-api-vvgg.onrender.com
+
+API documentation:
+
+https://civictrack-api-vvgg.onrender.com/docs
+
+### Database Deployment – TiDB Cloud
+
+- Provider: TiDB Cloud
+- Database: `civictrack_db`
+- Database compatibility: MySQL
+- Connection: Secure TLS connection
+
+Database credentials and certificates are configured through Render environment variables and secret files.
+
+Sensitive credentials, database passwords, JWT secrets, and API keys are not stored in the public repository.
+
+### Deployment Architecture
+
+```text
+             Citizens / Staff / Admin
+                       |
+                       v
+              Vercel Frontend
+               React + Vite
+                       |
+                       v
+               Render Backend
+                 FastAPI
+                       |
+                       v
+                TiDB Cloud
+              civictrack_db
+```
+
 ## Project Development Status
 
 | Component | Status |
 |---|---|
 | React frontend | Completed |
 | FastAPI backend | Completed |
-| MySQL integration | Completed |
+| Local MySQL integration | Completed |
+| TiDB Cloud production integration | Completed |
 | Authentication and role management | Completed |
 | Citizen, staff and admin workflows | Completed |
-| Complaint attachment management | Completed |
-| Python data analytics | Completed |
-| Streamlit dashboard | Completed |
+| Complaint attachment workflows | Implemented; persistent cloud storage pending |
+| Python data analytics | Completed locally |
+| Streamlit dashboard | Completed locally |
 | ETL pipeline | Completed |
 | ML priority prediction | Integrated |
 | SLA breach prediction | Experimental |
 | GenAI / RAG assistant | Implemented |
-| Final documentation | Completed |
-| Deployment | Planned |
+| Project documentation | Completed |
+| Frontend deployment on Vercel | Deployed |
+| Backend deployment on Render | Deployed |
+| Production database on TiDB Cloud | Connected |
 
 ## Future Improvements
 
-- Deploy the frontend and backend to production hosting.
+- Implement persistent cloud storage for complaint photographs and resolution evidence.
+- Deploy the Streamlit analytics dashboard separately.
 - Improve machine learning performance with more historical complaint data.
-- Expand the AI assistant knowledge base.
-- Add further operational analytics.
+- Expand and improve the AI assistant knowledge base.
+- Add further operational analytics and reporting.
 - Improve production monitoring and automated testing.
+- Strengthen application security and production reliability.
 
 ## Author
 
